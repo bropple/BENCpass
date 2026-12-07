@@ -79,6 +79,7 @@ jobs:
       # Windows job below.
       - name: The Windows console code type-checks
         run: GOOS=windows go vet ./internal/winconsole
+        working-directory: rescue
 
       # The build that ships beside the GUI one and does the headless work.
       # Checked here rather than only at a release, because the failure it
@@ -94,7 +95,6 @@ jobs:
             ldd /tmp/rescue-cli
             exit 1
           fi
-        working-directory: rescue
         working-directory: rescue
 
   build:
